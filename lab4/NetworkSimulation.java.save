@@ -1,0 +1,30 @@
+import java.util.*;
+
+public class CellTower {
+    String id;
+    int x, y, radius;
+    String operator = null;
+    Set<Client> connectedClients = new HashSet<>();
+
+    public void CellTower(String towerid, int x, int y, int rad) {
+        this.id = towerid;
+        this.x = x;
+        this.y = y;
+        this.radius = rad;
+    }
+
+    public int getDistance(int x, int y) {
+        return Math.sqrt(Math.pow(this.x - x, 2) + Math.pow(this.y - y, 2));
+    }
+
+    public boolean isInRange(Client client) {
+        return this.getDisance(client.x, client.y) <= this.radius;
+}
+
+public class Operator {
+    String name;
+    Set<Client> clients = new HashSet<>();
+    Set<CellTower> towers = new HashSet<>();
+
+    public void Operator(String name) {
+        this.na
